@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg; fi; if [ ! -d \"$(npm root -g)/playwright-core\" ]; then npm install -g playwright-core; fi; if ! python3 -I -c 'import numpy, scipy, faster_whisper' >/dev/null 2>&1; then pip3 install --no-input numpy scipy faster-whisper; fi; node skills/lyricsenrai/scripts/doctor.mjs"
+}
